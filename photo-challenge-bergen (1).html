@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>📸 Photo Challenge Bergen – Malene</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #e8a0b4;
+    --pink-deep: #d4728c;
+    --pink-light: #f5d5df;
+    --pink-pale: #fdf0f4;
+    --gold: #c9a84c;
+    --gold-light: #e8d9a0;
+    --gold-shimmer: #f0e4b8;
+    --cream: #fef9f4;
+    --text: #3d2b33;
+    --text-light: #7a5c68;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Subtle gold shimmer background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background:
+      radial-gradient(ellipse at 20% 0%, rgba(201,168,76,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 100%, rgba(232,160,180,0.1) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 20px 16px 60px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 48px 20px 36px;
+    position: relative;
+  }
+
+  .hero-ring {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 20px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-ring::before {
+    content: '';
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border: 3px solid var(--gold);
+    border-radius: 50%;
+    animation: pulse-ring 3s ease-in-out infinite;
+  }
+
+  .hero-ring::after {
+    content: '';
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    border: 2px solid var(--gold-light);
+    border-radius: 50%;
+    animation: pulse-ring 3s ease-in-out infinite 0.5s;
+  }
+
+  .hero-emoji {
+    font-size: 40px;
+    position: relative;
+    z-index: 1;
+    animation: float 4s ease-in-out infinite;
+  }
+
+  @keyframes pulse-ring {
+    0%, 100% { transform: scale(1); opacity: 0.6; }
+    50% { transform: scale(1.1); opacity: 1; }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--pink-deep);
+    line-height: 1.15;
+    margin-bottom: 6px;
+  }
+
+  .hero h1 span {
+    display: block;
+    font-size: 1rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--gold);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-family: 'Outfit', sans-serif;
+  }
+
+  .hero-sub {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin-top: 12px;
+    line-height: 1.5;
+  }
+
+  .hero-sub strong {
+    color: var(--gold);
+    font-weight: 600;
+  }
+
+  /* DIVIDER */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 32px 0 28px;
+  }
+
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+  }
+
+  .divider span {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem;
+    color: var(--gold);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* TEAM SELECTOR */
+  .team-section {
+    background: white;
+    border-radius: 20px;
+    padding: 28px 24px;
+    margin-bottom: 28px;
+    box-shadow: 0 2px 20px rgba(212,114,140,0.08);
+    border: 1px solid var(--pink-light);
+    text-align: center;
+  }
+
+  .team-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: var(--pink-deep);
+    margin-bottom: 16px;
+  }
+
+  .team-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .team-btn {
+    padding: 12px 24px;
+    border: 2px solid var(--pink-light);
+    background: var(--pink-pale);
+    border-radius: 50px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--pink-deep);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .team-btn:hover {
+    border-color: var(--pink-deep);
+    background: var(--pink-light);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(212,114,140,0.2);
+  }
+
+  .team-btn.active {
+    background: var(--pink-deep);
+    color: white;
+    border-color: var(--pink-deep);
+    box-shadow: 0 4px 16px rgba(212,114,140,0.3);
+    transform: translateY(-2px);
+  }
+
+  /* INFO BAR */
+  .info-bar {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+
+  .info-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    color: var(--text-light);
+  }
+
+  .info-item .icon {
+    font-size: 1.1rem;
+  }
+
+  /* CATEGORY */
+  .category {
+    margin-bottom: 32px;
+  }
+
+  .category-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--gold-light);
+  }
+
+  .category-icon {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .category-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--pink-deep);
+    font-weight: 700;
+  }
+
+  /* CHALLENGE CARD */
+  .challenge {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 12px;
+    border: 1px solid var(--pink-light);
+    box-shadow: 0 1px 8px rgba(212,114,140,0.06);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .challenge::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--pink), var(--gold));
+    border-radius: 4px 0 0 4px;
+  }
+
+  .challenge:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(212,114,140,0.12);
+  }
+
+  .challenge-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 8px;
+  }
+
+  .challenge-number {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: white;
+    background: var(--pink-deep);
+    padding: 3px 10px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  .challenge-points {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--gold);
+    background: linear-gradient(135deg, rgba(201,168,76,0.12), rgba(201,168,76,0.06));
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  .challenge h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--text);
+    margin-bottom: 6px;
+    line-height: 1.3;
+    padding-right: 4px;
+  }
+
+  .challenge p {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    line-height: 1.5;
+  }
+
+  .bonus {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: var(--gold);
+    font-weight: 500;
+    background: var(--gold-shimmer);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+
+  .challenge-type {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 6px;
+    margin-right: 6px;
+    font-size: 0.75rem;
+    color: var(--text-light);
+    background: var(--pink-pale);
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  /* UPLOAD BUTTON */
+  .upload-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    margin-top: 14px;
+    padding: 12px;
+    border: 2px dashed var(--pink-light);
+    background: var(--pink-pale);
+    border-radius: 12px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--pink-deep);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+  }
+
+  .upload-btn:hover {
+    border-color: var(--pink-deep);
+    background: var(--pink-light);
+    transform: translateY(-1px);
+  }
+
+  .upload-btn.uploaded {
+    border-color: var(--gold);
+    background: linear-gradient(135deg, rgba(201,168,76,0.1), rgba(201,168,76,0.05));
+    color: var(--gold);
+    border-style: solid;
+  }
+
+  /* SCORING */
+  .scoring-card {
+    background: linear-gradient(135deg, var(--pink-deep), #c75d7a);
+    border-radius: 20px;
+    padding: 28px 24px;
+    text-align: center;
+    color: white;
+    margin-top: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scoring-card::before {
+    content: '';
+    position: absolute;
+    top: -30px;
+    right: -30px;
+    width: 100px;
+    height: 100px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+  }
+
+  .scoring-card::after {
+    content: '';
+    position: absolute;
+    bottom: -20px;
+    left: -20px;
+    width: 70px;
+    height: 70px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+
+  .scoring-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+  }
+
+  .scoring-card p {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    line-height: 1.5;
+  }
+
+  .scoring-max {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 2rem;
+    font-weight: 700;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .scoring-max small {
+    font-size: 0.9rem;
+    font-weight: 400;
+    opacity: 0.8;
+  }
+
+  .scoring-note {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    opacity: 0.85;
+    font-style: italic;
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--pink-light);
+  }
+
+  .footer p {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  .footer .heart {
+    color: var(--pink-deep);
+    font-size: 1.2rem;
+    display: inline-block;
+    animation: heartbeat 1.5s ease-in-out infinite;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    15% { transform: scale(1.15); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.1); }
+  }
+
+  /* TEAM NOT SELECTED WARNING */
+  .team-warning {
+    display: none;
+    background: #fff3cd;
+    color: #856404;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    text-align: center;
+    margin-top: 12px;
+    border: 1px solid #ffeaa7;
+  }
+
+  .team-warning.show {
+    display: block;
+    animation: shake 0.4s ease;
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+
+  /* ANIMATIONS */
+  .challenge, .category-header, .team-section, .scoring-card {
+    opacity: 0;
+    transform: translateY(16px);
+    animation: fadeUp 0.5s ease forwards;
+  }
+
+  .challenge:nth-child(1) { animation-delay: 0.05s; }
+  .challenge:nth-child(2) { animation-delay: 0.1s; }
+  .challenge:nth-child(3) { animation-delay: 0.15s; }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-ring">
+      <div class="hero-emoji">📸</div>
+    </div>
+    <h1>
+      <span>Utdrikningslag for</span>
+      Malenes Photo Challenge
+    </h1>
+    <p class="hero-sub">Bergen Edition &nbsp;·&nbsp; <strong>ca. 1 time</strong><br>
+    Bildene vises på Hotel Norge! 🥂</p>
+  </div>
+
+  <!-- TEAM SELECTOR -->
+  <div class="team-section">
+    <h2>Velg ditt lag</h2>
+    <div class="team-buttons">
+      <button class="team-btn" onclick="selectTeam(1)">Lag 1 💖</button>
+      <button class="team-btn" onclick="selectTeam(2)">Lag 2 💛</button>
+      <button class="team-btn" onclick="selectTeam(3)">Lag 3 💕</button>
+    </div>
+    <div class="team-warning" id="teamWarning">Velg lag først! ☝️</div>
+  </div>
+
+  <!-- INFO BAR -->
+  <div class="info-bar">
+    <div class="info-item"><span class="icon">⏱</span> ca. 1 time</div>
+    <div class="info-item"><span class="icon">🏆</span> Maks ~20 poeng</div>
+    <div class="info-item"><span class="icon">📍</span> Bergen sentrum</div>
+  </div>
+
+  <!-- CATEGORY 1: BRYGGEN & BYEN -->
+  <div class="divider"><span>Utfordringene</span></div>
+
+  <div class="category">
+    <div class="category-header">
+      <div class="category-icon">🏔</div>
+      <div class="category-title">Bryggen & Byen</div>
+    </div>
+
+    <div class="challenge" id="c1">
+      <div class="challenge-top">
+        <span class="challenge-number"># 1</span>
+        <span class="challenge-points">⭐ 1 poeng</span>
+      </div>
+      <h3>Romantisk bilde med en fremmed på Bryggen</h3>
+      <p>Den som har <strong>bursdag tidligst på året</strong> må posere med en fremmed. Må se ut som et ekte parbilde! <em>Har du Malene på laget? Da er det hun som poserer!</em></p>
+      <div class="bonus">✨ +1 bonus for mest overbevisende «kjærestebilde» – dommeren kårer vinneren!</div>
+      <span class="challenge-type">📷 Bilde</span>
+      <button class="upload-btn" onclick="handleUpload(1)">📤 Last opp bilde</button>
+    </div>
+
+    <div class="challenge" id="c2">
+      <div class="challenge-top">
+        <span class="challenge-number"># 2</span>
+        <span class="challenge-points">⭐ 1 poeng</span>
+      </div>
+      <h3>Selfie med en måke</h3>
+      <p>Jo flere måker, jo bedre. Du/dere må være med på bildet.</p>
+      <div class="bonus">✨ +1 bonus hvis bildet ser ut som et albumcover</div>
+      <span class="challenge-type">📷 Bilde</span>
+      <button class="upload-btn" onclick="handleUpload(2)">📤 Last opp bilde</button>
+    </div>
+
+    <div class="challenge" id="c3">
+      <div class="challenge-top">
+        <span class="challenge-number"># 3</span>
+        <span class="challenge-points">⭐ 1 poeng</span>
+      </div>
+      <h3>Gjenskape et frieri på en offentlig plass</h3>
+      <p>Den <strong>høyeste</strong> på laget går ned på kne, den <strong>korteste</strong> «sier ja» – full innlevelse! <em>Har du Malene på laget? Hun er selvsagt den som blir fridd til!</em></p>
+      <div class="bonus">✨ +1 bonus hvis fremmede tilskuere er aktivt med på bildet</div>
+      <span class="challenge-type">📷 Bilde</span>
+      <button class="upload-btn" onclick="handleUpload(3)">📤 Last opp bilde</button>
+    </div>
+
+    <div class="challenge" id="c4">
+      <div class="challenge-top">
+        <span class="challenge-number"># 4</span>
+        <span class="challenge-points">⭐ 1 poeng</span>
+      </div>
+      <h3>Lag den beste filmplakaten foran Fløibanen</h3>
+      <p>Velg sjanger og poser deretter!</p>
+      <div class="bonus">✨ +1 bonus hvis dere rekrutterer fremmede eller bruker rekvisitter</div>
+      <span class="challenge-type">📷 Bilde</span>
+      <button class="upload-btn" onclick="handleUpload(4)">📤 Last opp bilde</button>
+    </div>
+
+    <div class="challenge" id="c5">
+      <div class="challenge-top">
+        <span class="challenge-number"># 5</span>
+        <span class="challenge-points">⭐ 1 poeng</span>
+      </div>
+      <h3>Bær noen over Den blå Steinen bryllupsstil</h3>
+      <p>Den <strong>sterkeste</strong> på laget bærer den <strong>letteste</strong>! Full innlevelse! <em>Har du Malene på laget? Gjett hvem som blir båret! 👰</em></p>
+      <div class="bonus">✨ +1 bonus hvis dere får applaus</div>
+      <span class="challenge-type">🎥 Video</span>
+      <button class="upload-btn" onclick="handleUpload(5)">📤 Last opp video</button>
+    </div>
+
+    <div class="challenge" id="c6">
+      <div class="challenge-top">
+        <span class="challenge-number"># 6</span>
+        <span class="challenge-points">⭐ 1 poeng</span>
+      </div>
+      <h3>Bruk dere selv til å lage en levende fontene/skulptur på Torgallmenningen</h3>
+      <p>Kreativitet teller! Bilde som bevis.</p>
+      <span class="challenge-type">📷 Bilde</span>
+      <button class="upload-btn" onclick="handleUpload(6)">📤 Last opp bilde</button>
+    </div>
+  </div>
+
+  <!-- CATEGORY 2: SNAKK MED FREMMEDE -->
+  <div class="category">
+    <div class="category-header">
+      <div class="category-icon">💬</div>
+      <div class="category-title">Snakk med Fremmede</div>
+    </div>
+
+    <div class="challenge" id="c7">
+      <div class="challenge-top">
+        <span class="challenge-number"># 7</span>
+        <span class="challenge-points">⭐ 1 poeng</span>
+      </div>
+      <h3>Få en fremmed til å lese opp en kjærlighetserklæring</h3>
+      <p>Skriv en kjærlighetserklæring, og overbevis en fremmed til å lese den høyt. Video som bevis. <em>OBS! Erklæringen skal leses til Malene – uansett om hun er på laget ditt eller ikke! 💌</em></p>
+      <span class="challenge-type">🎥 Video</span>
+      <button class="upload-btn" onclick="handleUpload(7)">📤 Last opp video</button>
+    </div>
+
+    <div class="challenge" id="c8">
+      <div class="challenge-top">
+        <span class="challenge-number"># 8</span>
+        <span class="challenge-points">⭐ 1 poeng</span>
+      </div>
+      <h3>Slowdance med en fremmed</h3>
+      <p>Den som har <strong>bursdag sist på året</strong> må danse – midt på gata, uten musikk. <em>Har du Malene på laget? Da danser bruden! 💃</em></p>
+      <div class="bonus">✨ +1 bonus hvis det varer over 30 sekunder</div>
+      <span class="challenge-type">🎥 Video</span>
+      <button class="upload-btn" onclick="handleUpload(8)">📤 Last opp video</button>
+    </div>
+
+    <div class="challenge" id="c9">
+      <div class="challenge-top">
+        <span class="challenge-number"># 9</span>
+        <span class="challenge-points">⭐ 1 poeng</span>
+      </div>
+      <h3>Få 5 fremmede til å stille opp i et bryllupsfoto med laget</h3>
+      <p>Poser som brudepar, forlovere og gjester. Den <strong>korteste</strong> på laget er bruden! <em>Har du Malene på laget? Hun er selvsagt bruden! 👰</em></p>
+      <span class="challenge-type">📷 Bilde</span>
+      <button class="upload-btn" onclick="handleUpload(9)">📤 Last opp bilde</button>
+    </div>
+  </div>
+
+  <!-- CATEGORY 3: PÅ BYEN -->
+  <div class="category">
+    <div class="category-header">
+      <div class="category-icon">🍸</div>
+      <div class="category-title">På Byen</div>
+    </div>
+
+    <div class="challenge" id="c10">
+      <div class="challenge-top">
+        <span class="challenge-number"># 10</span>
+        <span class="challenge-points">⭐ 1 poeng</span>
+      </div>
+      <h3>Overbevis en bartender om å lage lagets signaturdrink</h3>
+      <p>Dere bestemmer navn og ingredienser. Bilde av drinken med bartenderen som bevis.</p>
+      <span class="challenge-type">📷 Bilde</span>
+      <button class="upload-btn" onclick="handleUpload(10)">📤 Last opp bilde</button>
+    </div>
+
+    <div class="challenge" id="c11">
+      <div class="challenge-top">
+        <span class="challenge-number"># 11</span>
+        <span class="challenge-points">⭐ 1 poeng</span>
+      </div>
+      <h3>Skål med et annet bord på en bar</h3>
+      <p>Gå bort til et bord med fremmede, hold en kort tale om Malene, og skål sammen. Alle lag skal holde talen om Malene – uansett om hun er på laget eller ikke! Video som bevis.</p>
+      <div class="bonus">✨ +1 bonus hvis de holder tale tilbake</div>
+      <span class="challenge-type">🎥 Video</span>
+      <button class="upload-btn" onclick="handleUpload(11)">📤 Last opp video</button>
+    </div>
+
+    <div class="challenge" id="c12">
+      <div class="challenge-top">
+        <span class="challenge-number"># 12</span>
+        <span class="challenge-points">⭐ 1 poeng</span>
+      </div>
+      <h3>Få en bartender eller servitør til å synge</h3>
+      <p>Video som bevis! <em>Har du Malene på laget? Det synges for bruden! Ellers synges det for den som har <strong>reist lengst</strong> for å være her! 🎤</em></p>
+      <div class="bonus">✨ +1 bonus hvis resten av baren synger med</div>
+      <span class="challenge-type">🎥 Video</span>
+      <button class="upload-btn" onclick="handleUpload(12)">📤 Last opp video</button>
+    </div>
+  </div>
+
+  <!-- SCORING -->
+  <div class="scoring-card">
+    <h3>🏆 Poengberegning</h3>
+    <div class="scoring-max">~20 <small>maks poeng</small></div>
+    <p class="scoring-note">Et lag som får 15+ har gjort en skikkelig innsats!</p>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <p>
+      <span class="heart">♥</span><br>
+      Lykke til & ha det gøy!<br>
+      Alt for Malene 🥂
+    </p>
+  </div>
+
+</div>
+
+<script>
+  let selectedTeam = null;
+
+  function selectTeam(teamNum) {
+    selectedTeam = teamNum;
+    document.querySelectorAll('.team-btn').forEach((btn, i) => {
+      btn.classList.toggle('active', i === teamNum - 1);
+    });
+    document.getElementById('teamWarning').classList.remove('show');
+  }
+
+  function handleUpload(challengeNum) {
+    if (!selectedTeam) {
+      const warning = document.getElementById('teamWarning');
+      warning.classList.remove('show');
+      void warning.offsetWidth;
+      warning.classList.add('show');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
+    const formLinks = {
+      1: 'https://docs.google.com/forms/d/e/1FAIpQLSfycVlZfKH26gEQkY_6Snwfe4Rj6hWXKUNFhY6vZbsp2hp-PA/viewform',
+      2: 'https://docs.google.com/forms/d/e/1FAIpQLSfz0kd171Qs77OihllGfPUSTTjA7Z8kFtQgujqEwmW19IFcQQ/viewform',
+      3: 'https://docs.google.com/forms/d/e/1FAIpQLSdHze1bd5iMD3rTSH5vnWeUT9A82cGzUT7fSRzyH56wWjgVfg/viewform'
+    };
+
+    window.open(formLinks[selectedTeam], '_blank');
+
+    // Mark as uploaded (visual feedback)
+    const btn = document.querySelector(`#c${challengeNum} .upload-btn`);
+    btn.classList.add('uploaded');
+    btn.innerHTML = '✅ Lastet opp – trykk for å endre';
+  }
+</script>
+
+</body>
+</html>
